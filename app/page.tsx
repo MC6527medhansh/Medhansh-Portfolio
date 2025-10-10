@@ -1,43 +1,53 @@
-"use client"; // Enables client-side rendering for this page
+"use client";
 
-// Importing required modules and components
-import { Canvas } from '@react-three/fiber'; // For rendering 3D content
-import { OrbitControls } from '@react-three/drei'; // For controlling 3D camera interactions
-import { Suspense, useState } from 'react'; // For handling lazy loading
-import Link from 'next/link'; // For client-side routing
-import { Button } from '@/components/ui/button'; // Custom button UI component
-import { Input } from '@/components/ui/input'; // Custom input UI component
-import { Textarea } from '@/components/ui/textarea'; // Custom textarea UI component
-import { Github, Linkedin, Mail } from 'lucide-react'; // Icons for GitHub, LinkedIn, and Mail
-import IITDelhiExperience from '@/components/experiences/iit-delhi-experience'; // 3D experience for IIT Delhi
-import UBCSailbotExperience from '@/components/experiences/ubc-sailbot-experience'; // 3D experience for UBC Sailbot
-import VisualCognitionLabExperience from '@/components/experiences/visual-cognition-lab-experience'; // 3D experience for Visual Cognition Lab
-import FruitNinjaProject from '@/components/projects/fruit-ninja-project'; // 3D project for Fruit Ninja
-import EmployeeAttritionProject from '@/components/projects/employee-attrition-project'; // 3D project for Employee Attrition
-import MeteorDemo from '@/components/ui/MeteorDemo'; // Import MeteorDemo component
-import BoxReveal from '@/components/ui/box-reveal'; // Import BoxReveal for animated headings
-import {ParticlesDemo} from '@/components/ui/particlesDemo'; // Import ParticlesDemo component
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import { Suspense, useState } from 'react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Github, Linkedin, Mail } from 'lucide-react';
+
+// Existing Experience Components
+import IITDelhiExperience from '@/components/experiences/iit-delhi-experience';
+import UBCSailbotExperience from '@/components/experiences/ubc-sailbot-experience';
+import VisualCognitionLabExperience from '@/components/experiences/visual-cognition-lab-experience';
+
+// NEW Experience Components
+import CambridgeExperience from '@/components/experiences/cambridge-experience';
+import UBCHeartLungExperience from '@/components/experiences/ubc-heart-lung-experience';
+
+// Existing Project Components
 import HTTPSServerProject from '@/components/projects/https-server';
 import FruitNinjaGame from '@/components/projects/fruit-ninja-project';
-import CataractAIProject from '@/components/projects/cataract-ai-project'; // Add this line
+import CataractAIProject from '@/components/projects/cataract-ai-project';
+import EmployeeAttritionProject from '@/components/projects/employee-attrition-project';
 
+// NEW Project Components
+import FinGraphProject from '@/components/projects/fingraph-project';
+import PeakResortProject from '@/components/projects/peakresort-analytics-project';
+import EzCalProject from '@/components/projects/ezcal-project';
 
+// UI Components
+import MeteorDemo from '@/components/ui/MeteorDemo';
+import BoxReveal from '@/components/ui/box-reveal';
+import {ParticlesDemo} from '@/components/ui/particlesDemo';
 
 export default function PortfolioPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen((prev: any) => !prev);
+  
   return (
     <div className="flex flex-col min-h-screen bg-darkgrey dark:bg-gray-900 relative">
       {/* Header Section */}
       <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-gray-900/95 dark:border-gray-800">
         <div className="container mx-auto px-4 flex h-14 items-center justify-between">
-            {/* Logo */}
             <Link href="/" className="flex items-center space-x-2">
             <span className="font-bold text-xl text-black">Medhansh Choubey</span>
             </Link>
 
-            {/* Mobile Hamburger Menu */}
             <button
                 className="block md:hidden p-2 rounded-md focus:outline-none"
                 onClick={toggleMenu}
@@ -58,7 +68,6 @@ export default function PortfolioPage() {
                 </svg>
             </button>
 
-            {/* Navigation Links */}
             <nav
                 className={`${
                 isMenuOpen ? "block" : "hidden"
@@ -123,13 +132,28 @@ export default function PortfolioPage() {
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-black text-center">Experience</h2>
             </BoxReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {/* NEW: Cambridge Experience */}
+              <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                <CambridgeExperience />
+              </div>
+              
+              {/* NEW: UBC Heart & Lung Research */}
+              <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                <UBCHeartLungExperience />
+              </div>
+              
+              {/* EXISTING: IIT Delhi */}
               <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
                 <ParticlesDemo/>
                 <IITDelhiExperience />
               </div>
+              
+              {/* EXISTING: UBC Sailbot */}
               <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
                 <UBCSailbotExperience />
               </div>
+              
+              {/* EXISTING: Visual Cognition Lab */}
               <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
                 <VisualCognitionLabExperience />
               </div>
@@ -144,6 +168,16 @@ export default function PortfolioPage() {
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-black text-center">Projects</h2>
             </BoxReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              {/* NEW: FinGraph - Your flagship project! */}
+              <FinGraphProject />
+              
+              {/* NEW: ezCal - Google Hackathon Winner */}
+              <EzCalProject />
+              
+              {/* NEW: PeakResort Analytics */}
+              <PeakResortProject />
+              
+              {/* EXISTING PROJECTS */}
               <CataractAIProject />
               <FruitNinjaGame />
               <HTTPSServerProject />
@@ -151,7 +185,6 @@ export default function PortfolioPage() {
             </div>
           </div>
         </section>
-
 
         {/* Skills Section */}
         <section id="skills" className="w-full py-16 md:py-24">
