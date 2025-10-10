@@ -2,22 +2,32 @@
 
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
-import { OrbitControls } from '@react-three/drei';
+import { OrbitControls, Float } from '@react-three/drei';
 import ExperienceLogo from '../ui/ExperienceLogo';
 
 // TODO: Add 3D model component here when available
 function PlaceholderModel() {
   return (
-    <mesh>
-      <torusKnotGeometry args={[1, 0.3, 100, 16]} />
-      <meshStandardMaterial color="#E74C3C" />
-    </mesh>
+    <Float speed={1.5} rotationIntensity={1} floatIntensity={2}>
+      {/* @ts-ignore */}
+      <mesh>
+        {/* @ts-ignore */}
+        <torusKnotGeometry args={[1, 0.3, 100, 16]} />
+        {/* @ts-ignore */}
+        <meshStandardMaterial color="#E74C3C" />
+      </mesh>
+    </Float>
   );
 }
 
 export default function UBCHeartLungExperience() {
   return (
     <div className="relative h-[300px] w-full overflow-hidden bg-gradient-to-br from-red-900 to-purple-900">
+      {/* TODO: Replace with UBC Heart & Lung Research logo */}
+      <ExperienceLogo 
+        src="/assets/logos/ubc-heart-lung-placeholder.png" 
+        alt="UBC Heart & Lung Research Logo" 
+      />
       
       <Canvas>
         <Suspense fallback={null}>

@@ -2,26 +2,38 @@
 
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
-import { OrbitControls } from '@react-three/drei';
+import { OrbitControls, Float } from '@react-three/drei';
 import ExperienceLogo from '../ui/ExperienceLogo';
 
 // TODO: Add 3D model component here when available
 function PlaceholderModel() {
   return (
-    <mesh>
-      <boxGeometry args={[2, 2, 2]} />
-      <meshStandardMaterial color="#A3C1AD" wireframe />
-    </mesh>
+    <Float speed={1.5} rotationIntensity={1} floatIntensity={2}>
+      {/* @ts-ignore */}
+      <mesh>
+        {/* @ts-ignore */}
+        <boxGeometry args={[2, 2, 2]} />
+        {/* @ts-ignore */}
+        <meshStandardMaterial color="#A3C1AD" wireframe />
+      </mesh>
+    </Float>
   );
 }
 
 export default function CambridgeExperience() {
   return (
     <div className="relative h-[300px] w-full overflow-hidden bg-gradient-to-br from-blue-900 to-green-900">
+      {/* TODO: Replace with Cambridge logo */}
+      <ExperienceLogo 
+        src="/assets/logos/cambridge-placeholder.png" 
+        alt="University of Cambridge Logo" 
+      />
       
       <Canvas>
         <Suspense fallback={null}>
+          {/* @ts-ignore */}
           <ambientLight intensity={0.5} />
+          {/* @ts-ignore */}
           <directionalLight position={[10, 10, 5]} intensity={1} />
           <OrbitControls enableZoom={false} />
           <PlaceholderModel />

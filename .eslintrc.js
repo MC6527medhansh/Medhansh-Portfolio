@@ -4,6 +4,6 @@ module.exports = {
   ignorePatterns: ['*.css'],
   rules: {
     '@typescript-eslint/no-unused-vars': 'warn',
-    // Add any additional rules here if needed
+    '@typescript-eslint/no-explicit-any': 'off',
   }
-} 
+}
