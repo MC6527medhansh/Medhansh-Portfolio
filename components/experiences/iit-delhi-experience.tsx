@@ -39,7 +39,7 @@ export default function IITDelhiExperience() {
           IIT Delhi
         </h1>
         <p className="mt-2 text-lg text-gray-200 drop-shadow-lg">
-          Research Intern
+          ML Research Intern
         </p>
         <p className="mt-2 text-sm text-gray-300 max-w-[300px] mx-auto drop-shadow-lg">
           GNN for Material Property Prediction
