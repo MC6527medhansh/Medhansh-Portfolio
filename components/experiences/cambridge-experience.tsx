@@ -1,35 +1,31 @@
 'use client';
+import { useRef } from "react";
+import { Canvas, useFrame, extend } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
+import * as THREE from "three";
+import ExperienceLogo from "../ui/ExperienceLogo";
 
-import { Canvas } from '@react-three/fiber';
-import { Suspense } from 'react';
-import { OrbitControls, Float } from '@react-three/drei';
-import ExperienceLogo from '../ui/ExperienceLogo';
-
-function PlaceholderModel() {
-  return (
-    <Float speed={1.5} rotationIntensity={1} floatIntensity={2}>
-      {/* @ts-ignore */}
-      <mesh>
-        {/* @ts-ignore */}
-        <torusKnotGeometry args={[1, 0.3, 100, 16]} />
-        {/* @ts-ignore */}
-        <meshStandardMaterial color="#5B9BD5" />
-      </mesh>
-    </Float>
-  );
-}
+extend({
+  Mesh: THREE.Mesh,
+  TorusKnotGeometry: THREE.TorusKnotGeometry,
+  MeshStandardMaterial: THREE.MeshStandardMaterial,
+});
 
 export default function CambridgeExperience() {
   return (
     <div className="relative h-[300px] w-full overflow-hidden bg-gradient-to-br from-blue-900 to-indigo-900">
+      <ExperienceLogo
+        src="/assets/logos/cambridge-placeholder.png"
+        alt="Cambridge Logo"
+        size={50}
+      />
       
       <Canvas>
-        <Suspense fallback={null}>
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[10, 10, 5]} intensity={1} />
-          <OrbitControls enableZoom={false} />
-          <PlaceholderModel />
-        </Suspense>
+        {/* @ts-ignore */}
+        <ambientLight intensity={0.5} />
+        {/* @ts-ignore */}
+        <directionalLight position={[10, 10, 5]} intensity={1} />
+        <Experience />
       </Canvas>
       
       <div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center">
@@ -44,5 +40,33 @@ export default function CambridgeExperience() {
         </p>
       </div>
     </div>
+  );
+}
+
+function Experience() {
+  const meshRef = useRef<THREE.Mesh>(null);
+  
+  useFrame((state, delta) => {
+    if (meshRef.current) {
+      meshRef.current.rotation.x += delta * 0.2;
+      meshRef.current.rotation.y += delta * 0.3;
+    }
+  });
+
+  return (
+    <Float speed={1.5} rotationIntensity={1} floatIntensity={2}>
+      {/* @ts-ignore */}
+      <group>
+        {/* @ts-ignore */}
+        <mesh ref={meshRef}>
+          {/* @ts-ignore */}
+          <torusKnotGeometry args={[1, 0.3, 100, 16]} />
+          {/* @ts-ignore */}
+          <meshStandardMaterial color="#5B9BD5" />
+        {/* @ts-ignore */}
+        </mesh>
+      {/* @ts-ignore */}
+      </group>
+    </Float>
   );
 }
