@@ -6,7 +6,7 @@ export default function PeakResortProject() {
       className="h-[300px] rounded-lg shadow-lg flex flex-col justify-between p-4 relative bg-cover bg-center"
       style={{
         // TODO: Replace with actual PeakResort background image
-        backgroundImage: "url('/assets/images/peakresort-placeholder.jpg')",
+        backgroundImage: "url('/assets/images/peak.webp')",
         backgroundColor: '#2c3e50', // Fallback color
         backgroundSize: 'cover',
         backgroundPosition: 'center',

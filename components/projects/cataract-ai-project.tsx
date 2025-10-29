@@ -6,7 +6,7 @@ export default function CataractAIProject() {
     <div
       className="h-[300px] rounded-lg shadow-lg flex flex-col justify-between p-4 relative bg-cover bg-center"
       style={{
-        backgroundImage: "url('/assets/images/cataract_detection_image.webp')",
+        backgroundImage: "url('/assets/images/eye.webp')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',

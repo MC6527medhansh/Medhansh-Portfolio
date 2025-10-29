@@ -132,14 +132,15 @@ export default function PortfolioPage() {
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-8 text-black text-center">Experience</h2>
             </BoxReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* NEW: Cambridge Experience */}
-              <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-                <CambridgeExperience />
-              </div>
               
               {/* NEW: UBC Heart & Lung Research */}
               <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
                 <UBCHeartLungExperience />
+              </div>
+
+              {/* NEW: Cambridge Experience */}
+              <div className="h-[300px] bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                <CambridgeExperience />
               </div>
               
               {/* EXISTING: IIT Delhi */}
@@ -173,12 +174,13 @@ export default function PortfolioPage() {
               
               {/* NEW: ezCal - Google Hackathon Winner */}
               <EzCalProject />
+
+              <CataractAIProject />
               
               {/* NEW: PeakResort Analytics */}
               <PeakResortProject />
               
               {/* EXISTING PROJECTS */}
-              <CataractAIProject />
               <FruitNinjaGame />
               <HTTPSServerProject />
               <EmployeeAttritionProject />
