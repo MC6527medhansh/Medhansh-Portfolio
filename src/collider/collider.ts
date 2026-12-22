@@ -181,9 +181,16 @@ export function mountCollider(root: HTMLElement, opts: { skipIntro?: boolean } =
     const h = innerHeight;
     const portrait = h > w * 1.15;
     const short = !portrait && h < 520; // phones on their side: name left, ring right
-    const R = portrait ? Math.min(w * 0.4, h * 0.26) : short ? Math.min(h * 0.33, w * 0.2) : Math.min(h * 0.34, w * 0.27);
+    // the screen is budgeted top to bottom so nothing lands on anything else:
+    // a row for the buttons, the name, the ring with its doors (they stick out R * 1.31), then room for the caption
+    const TOP = 58, REACH = 1.31, LABEL = 30, CAP = 150;
+    const pLetter = Math.min((w * 0.88) / 8 / 0.97, 64, h * 0.07);
+    const pName = pLetter * 2.5;
+    const R = portrait ? Math.max(60, Math.min(w * 0.4, (h - TOP - pName - 14 - LABEL - CAP - 16) / (2 * REACH)))
+      : short ? Math.max(50, Math.min((h - TOP - LABEL - 6) / (2 * REACH), w * 0.2))
+      : Math.min(h * 0.34, w * 0.27, (h - TOP - LABEL - 10) / (2 * REACH));
     const cx = short ? w * 0.68 : w / 2;
-    const cy = portrait ? h * 0.53 : h * 0.52;
+    const cy = portrait ? TOP + pName + 14 + R * REACH : short ? TOP + R * REACH : Math.max(h * 0.52, TOP + R * REACH);
 
     dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(w * dpr);
@@ -205,23 +212,23 @@ export function mountCollider(root: HTMLElement, opts: { skipIntro?: boolean } =
     placeLabels();
 
     // name: inside the ring on wide screens, above it on tall ones
-    const room = cy - R * 1.33;
-    const letter = portrait ? Math.min((w * 0.9) / 8 / 0.97, room / 2.7, 64)
-      : short ? Math.min((w * 0.4) / 8 / 0.97, h * 0.13)
+    const letter = portrait ? pLetter
+      : short ? Math.min((w * 0.4) / 8 / 0.97, h * 0.12)
       : Math.min((R * 1.45) / 8 / 0.97, R * 0.24);
     stage.style.setProperty('--letter', `${letter}px`);
     nameEl.style.left = `${short ? w * 0.25 : cx}px`;
-    nameEl.style.top = `${portrait ? Math.max(70, room / 2 + 20) : short ? h * 0.3 : cy}px`;
+    nameEl.style.top = `${portrait ? TOP + pName / 2 : short ? TOP + letter * 1.3 : cy}px`;
 
-    const bw = portrait ? w * 0.7 : Math.min(w * 0.4, 520);
-    Object.assign(bar.style, { width: `${bw}px`, left: `${(w - bw) / 2}px`, bottom: `${portrait ? h * 0.05 : h * 0.06}px` });
+    // the charge bar: bottom centre, except sideways phones, where it sits under the name
+    const bw = portrait ? w * 0.7 : short ? w * 0.38 : Math.min(w * 0.4, 520);
+    Object.assign(bar.style, { width: `${bw}px`, left: `${short ? w * 0.06 : (w - bw) / 2}px`, bottom: `${portrait || short ? 16 : h * 0.06}px` });
 
     if (portrait) {
-      const below = Math.max(...door.map((d) => d.y + d.h / 2)) + 44; // under the lowest door label
-      Object.assign(narr.style, { left: '50%', top: `${below}px`, bottom: 'auto', maxWidth: '86vw' });
+      const below = cy + R * REACH + LABEL + 4; // under the lowest door label
+      Object.assign(narr.style, { left: '50%', top: `${below}px`, bottom: 'auto', maxWidth: '88vw' });
       gsap.set(narr, { xPercent: -50 });
     } else if (short) {
-      Object.assign(narr.style, { left: '4vw', top: `${h * 0.3 + letter * 1.5}px`, bottom: 'auto', maxWidth: `${w * 0.4}px` });
+      Object.assign(narr.style, { left: `${w * 0.04}px`, top: `${TOP + letter * 2.8}px`, bottom: 'auto', maxWidth: `${w * 0.42}px` });
       gsap.set(narr, { xPercent: 0 });
     } else {
       const room = Math.max(200, cx - R * 1.2 - 48);
@@ -238,8 +245,23 @@ export function mountCollider(root: HTMLElement, opts: { skipIntro?: boolean } =
       const x = Math.min(Math.max(d.x, half + 8), L.w - half - 8);
       label.style.left = `${x}px`;
       label.style.top = `${d.y + d.h / 2 + 4}px`;
+      label.dataset.x = String(x);
     });
+    // labels that land on the same line and touch get pushed apart, then kept on screen
+    const ls = doors.map(({ label }) => ({ el: label, x: +label.dataset.x!, y: parseFloat(label.style.top), w: label.offsetWidth, h: label.offsetHeight }));
+    for (let a = 0; a < ls.length; a++) for (let b = a + 1; b < ls.length; b++) {
+      const A = ls[a], B = ls[b];
+      if (Math.abs(A.y - B.y) > Math.max(A.h, B.h)) continue;
+      const gap = (A.w + B.w) / 2 + 8 - Math.abs(A.x - B.x);
+      if (gap <= 0) continue;
+      const [lft, rgt] = A.x < B.x ? [A, B] : [B, A];
+      lft.x -= gap / 2; rgt.x += gap / 2;
+      lft.x = Math.max(lft.x, lft.w / 2 + 6); rgt.x = Math.min(rgt.x, L.w - rgt.w / 2 - 6);
+      if (rgt.x - lft.x < (lft.w + rgt.w) / 2 + 4) rgt.y = lft.y + lft.h + 4; // still no room: stack them
+    }
+    ls.forEach((l) => { l.el.style.left = `${l.x}px`; l.el.style.top = `${l.y}px`; });
   }
+
 
   let resizeQueued = false;
   addEventListener('resize', () => {

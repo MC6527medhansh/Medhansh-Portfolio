@@ -80,14 +80,14 @@
 .ubc .log::before { content: ''; position: absolute; left: 150px; top: 90px; bottom: 30px; width: 4px; background: repeating-linear-gradient(var(--red) 0 14px, var(--orange) 14px 18px); box-shadow: 0 0 0 2px #000; }
 .ubc .log-h { margin: 0 0 30px; font: 700 italic clamp(44px, 7vw, 110px)/.9 'Chakra Petch', sans-serif; color: transparent; -webkit-text-stroke: 2px var(--rim);
   text-shadow: 4px 4px 0 rgba(255,61,31,.6); }
-.ubc .panel.rel { margin: 0 0 22px; max-width: none; display: grid; grid-template-columns: 130px 1fr; gap: 40px; padding: 22px 26px; transform: none; }
+.ubc .panel.rel { margin: 0 0 22px; max-width: none; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 40px; padding: 22px 26px; transform: none; }
 .ubc .rel .ver { margin: 0; font: 700 italic 26px/1 'Chakra Petch', sans-serif; color: var(--rim); text-shadow: 0 2px 0 #000; }
 .ubc .rel .ver small { display: block; margin-top: 8px; font: 500 12px 'Chakra Petch', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #000; background: var(--rim); width: fit-content; padding: 2px 8px; animation: u-blink 1s steps(2) infinite; }
 @keyframes u-blink { 50% { opacity: .35; } }
 .ubc .rel h4 { margin: 0; font: 700 italic clamp(24px, 2.6vw, 36px)/1.05 'Chakra Petch', sans-serif; color: #fff; }
 .ubc .rel .when { margin: 6px 0 12px; color: rgba(255,255,255,.7); font-weight: 500; font-size: 15px; }
 .ubc .rel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ubc .rel li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; font-weight: 500; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.45; color: rgba(255,255,255,.92); }
+.ubc .rel li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; font-weight: 500; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.45; color: rgba(255,255,255,.92); }
 .ubc .rel li i { font: 700 italic 13px/1.9 'Chakra Petch', sans-serif; letter-spacing: .08em; text-transform: uppercase; text-align: center; height: fit-content; color: #000; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 .ubc .t-added { background: var(--orange); }
 .ubc .t-fixed { background: #3df2a0; }
@@ -104,8 +104,14 @@
 @media (max-width: 700px) {
   .ubc .u-name .w:nth-child(2) { margin-left: 4vw; }
   .ubc .school, .ubc .kit { grid-template-columns: 1fr; }
-  .ubc .rel { grid-template-columns: 1fr; gap: 4px; }
-  .ubc .log::before { left: 18px; }
+  .ubc .panel.rel { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px 22px; }
+  .ubc .rel .ver { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .ubc .rel .ver small { margin-top: 0; }
+  .ubc .rel li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ubc .rel li i { justify-self: start; padding: 0 12px; }
+  .ubc .log { margin: 0 16px 12vh; }
+  .ubc .log::before { display: none; }
+  .ubc .panel { margin-left: 16px; margin-right: 16px; }
     .ubc .school .big { text-align: left; }
   .ubc .link { flex-direction: column; gap: 2px; }
   .ubc .link span { text-align: left; }
