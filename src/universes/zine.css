@@ -1,0 +1,92 @@
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/special-elite/latin-400.css';
+@import '@fontsource/permanent-marker/latin-400.css';
+
+/* Earth-Zine: photocopy grey paper, black toner, one fluorescent pink that never lines up */
+.zine {
+  --paper: #ebe5d3; --toner: #000; --pink: #ff2d55; --blue: #1f43ff; --yellow: #ffe14a; --tape: rgba(236, 226, 186, .88);
+  position: fixed; inset: 0; z-index: 20; overflow-y: auto; overflow-x: hidden; color: var(--toner); text-align: left;
+  background: var(--grain), radial-gradient(circle at 92% 8%, rgba(31,67,255,.22) 0 1.6px, transparent 2px) 0 0 / 9px 9px, radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.22) 100%), var(--paper);
+  background-attachment: local, local, fixed, fixed;
+  font-family: 'Special Elite', monospace;
+}
+.zine .z-content { position: relative; }
+
+.zine .z-back {
+  position: fixed; z-index: 6; left: 16px; top: 14px; cursor: pointer; color: var(--paper);
+  font: 16px 'Permanent Marker', sans-serif; background: var(--toner); border: 0; padding: 6px 16px 7px; transform: rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--pink), -3px -3px 0 var(--blue);
+}
+.zine .z-back:focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; }
+
+/* hero */
+.zine .z-hero { position: relative; min-height: 100vh; display: grid; align-content: center; justify-items: start; padding: 12vh 6vw 10vh; overflow: hidden; }
+.zine .z-earth { margin: 0 0 2vh; font: clamp(18px, 1.8vw, 26px) 'Permanent Marker', sans-serif; transform: rotate(-3deg); }
+.zine .z-title { margin: 0; display: flex; flex-wrap: wrap; gap: .04em; font-size: clamp(84px, 17vw, 270px); line-height: 1; font-weight: 400; }
+.zine .z-l { display: inline-block; padding: .02em .1em; box-shadow: 4px 6px 0 rgba(0,0,0,.28); }
+.zine .z-l.v0 { font-family: 'Anton', sans-serif; background: var(--toner); color: var(--paper); clip-path: polygon(2% 4%, 98% 0, 100% 95%, 4% 100%); }
+.zine .z-l.v1 { font-family: 'Bangers', sans-serif; background: var(--pink); color: var(--toner); clip-path: polygon(0 0, 96% 6%, 100% 100%, 3% 92%); }
+.zine .z-l.v2 { font-family: 'Special Elite', monospace; background: #fff; color: var(--toner); font-size: .9em; clip-path: polygon(5% 0, 100% 3%, 95% 100%, 0 97%); }
+.zine .z-l.v3 { font-family: 'Anton', sans-serif; background: var(--blue); color: var(--paper); clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 94%); }
+.zine .z-l.v4 { font-family: 'Permanent Marker', sans-serif; background: var(--yellow); color: var(--toner); font-size: .85em; clip-path: polygon(3% 2%, 97% 5%, 100% 98%, 0 100%); }
+.zine .z-l.v5 { font-family: 'Anton', sans-serif; background: #cfcdc6; color: var(--toner); clip-path: polygon(0 3%, 100% 0, 98% 96%, 5% 100%); }
+.zine .z-tape {
+  margin: 5vh 0 0; padding: 10px 22px; background: var(--tape); font-size: clamp(16px, 1.5vw, 21px); transform: rotate(-1.5deg);
+  clip-path: polygon(0 8%, 2% 0, 98% 4%, 100% 0, 99% 92%, 100% 100%, 1% 96%, 0 100%); box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.zine .z-scrawl { margin: 3vh 0 0 2vw; font: clamp(20px, 2.2vw, 32px) 'Permanent Marker', sans-serif; color: var(--blue); transform: rotate(2deg); }
+/* magazine scraps: halftone photos torn out and stuck behind things */
+.zine .z-scrap { position: absolute; pointer-events: none; z-index: 0; mix-blend-mode: multiply;
+  clip-path: polygon(3% 8%, 18% 0, 41% 6%, 62% 1%, 88% 7%, 100% 24%, 96% 52%, 100% 79%, 91% 100%, 64% 94%, 38% 100%, 12% 93%, 0 70%, 4% 41%); }
+.zine .z-scrap.blue { background: radial-gradient(circle, var(--blue) 0 38%, transparent 42%) 0 0 / 11px 11px, rgba(31,67,255,.18); }
+.zine .z-scrap.red { background: radial-gradient(circle, var(--pink) 0 34%, transparent 38%) 0 0 / 9px 9px, rgba(255,45,85,.15); }
+.zine .z-scrap.yellow { background: var(--yellow); }
+.zine .z-hero .z-scrap.s1 { width: 38vw; height: 46vh; right: 4vw; top: 14vh; transform: rotate(6deg); }
+.zine .z-hero .z-scrap.s2 { width: 22vw; height: 9vh; left: 40vw; bottom: 14vh; transform: rotate(-4deg); }
+.zine .z-hero > :not(.z-scrap):not(.z-scan) { position: relative; z-index: 1; }
+.zine .z-spread .z-scrap { width: 32%; height: 46%; right: 3vw; top: 8vh; transform: rotate(-5deg); }
+.zine .z-spread:nth-of-type(odd) .z-scrap { right: auto; left: 3vw; transform: rotate(4deg); }
+.zine .z-spread > :not(.z-scrap) { position: relative; z-index: 1; }
+.zine mark { background: linear-gradient(100deg, transparent 2%, var(--yellow) 4% 94%, transparent 97%); color: inherit; padding: 0 .15em; }
+.zine .z-scan { position: absolute; left: 0; right: 0; top: -20%; height: 18vh; pointer-events: none;
+  background: linear-gradient(transparent, rgba(190,255,225,.55) 35%, #fff 50%, rgba(190,255,225,.55) 65%, transparent); mix-blend-mode: screen; }
+
+/* spreads */
+.zine .z-spread { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 5vw; align-items: start; padding: 12vh 6vw; border-top: 3px dashed rgba(0,0,0,.35); }
+.zine .z-spread:nth-of-type(odd) .z-words { order: 2; }
+.zine .z-h { margin: 0; font: 400 clamp(60px, 9.5vw, 160px)/.86 'Anton', sans-serif; text-transform: uppercase; text-shadow: 6px 4px 0 var(--pink), -5px -3px 0 var(--blue); }
+.zine .z-note { margin: 14px 0 30px; font: clamp(20px, 2vw, 30px) 'Permanent Marker', sans-serif; color: var(--paper); background: var(--blue); padding: 2px 12px; transform: rotate(-3deg); width: fit-content; }
+.zine .z-body p {
+  width: fit-content; max-width: 46ch; margin: 0 0 12px; padding: 8px 12px; background: #fff; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5;
+  transform: rotate(var(--r)); box-shadow: 2px 3px 0 rgba(0,0,0,.2);
+  clip-path: polygon(0 3%, 9% 0, 23% 2%, 41% 0, 58% 3%, 77% 0, 93% 2%, 100% 0, 99% 50%, 100% 97%, 88% 100%, 70% 97%, 52% 100%, 33% 97%, 15% 100%, 1% 97%);
+}
+.zine .z-body p:nth-child(3n+2) { background: var(--toner); color: var(--paper); }
+.zine .z-body p:nth-child(3n+2) mark { color: var(--toner); }
+.zine .z-side { display: grid; gap: 4vh; justify-items: center; }
+.zine .z-diagram { width: 100%; max-width: 420px; height: auto; overflow: visible; }
+.zine .z-paper rect { fill: #fff; filter: drop-shadow(2px 3px 0 rgba(0,0,0,.22)); }
+.zine .z-ink { fill: none; stroke: var(--toner); stroke-width: 2.4; stroke-linecap: round; }
+.zine .z-ink.z-pink { stroke: var(--pink); stroke-width: 5; }
+.zine .z-paper rect:nth-child(3n+2) { fill: var(--yellow); }
+.zine .z-paper rect:nth-child(4n) { fill: #cfd8ff; }
+.zine .z-diagram marker path { fill: var(--toner); }
+.zine .z-text text { font-family: 'Permanent Marker', sans-serif; fill: var(--toner); }
+.zine .z-text .z-edge { font-size: 13px; fill: var(--blue); }
+.zine .z-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.zine .z-stats li {
+  width: 150px; aspect-ratio: 1; border-radius: 50%; border: 4px double var(--pink); color: var(--pink); display: grid; place-content: center; text-align: center;
+  padding: 14px; transform: rotate(var(--r)); mix-blend-mode: multiply;
+}
+.zine .z-stats li:nth-child(2) { border-color: var(--blue); color: var(--blue); }
+.zine .z-stats li:nth-child(3) { border: 0; background: var(--pink); color: var(--toner); mix-blend-mode: normal; clip-path: polygon(50% 0, 61% 12%, 77% 5%, 80% 21%, 97% 24%, 89% 39%, 100% 52%, 87% 62%, 93% 79%, 76% 79%, 68% 95%, 54% 85%, 40% 98%, 32% 82%, 15% 87%, 17% 70%, 1% 61%, 12% 48%, 3% 32%, 19% 27%, 20% 10%, 37% 15%); }
+.zine .z-stats b { font: 400 40px/1 'Anton', sans-serif; }
+.zine .z-stats span { font-size: 13px; line-height: 1.25; margin-top: 4px; }
+.zine .z-foot { height: 12vh; }
+
+@media (max-width: 800px) {
+  .zine .z-spread { grid-template-columns: 1fr; padding: 9vh 6vw; }
+  .zine .z-spread:nth-of-type(odd) .z-words { order: 0; }
+  .zine .z-stats li { width: 124px; }
+  .zine .z-stats b { font-size: 32px; }
+}

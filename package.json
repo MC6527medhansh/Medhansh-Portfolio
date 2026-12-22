@@ -1,0 +1,27 @@
+{
+  "name": "medhansh-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/architects-daughter": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "gsap": "^3.15.1"
+  }
+}

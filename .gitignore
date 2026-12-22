@@ -1,0 +1,11 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# private notes (never commit)
+_notes/
+CLAUDE.local.md
+
+# local tooling
+.playwright-mcp/
+.DS_Store
