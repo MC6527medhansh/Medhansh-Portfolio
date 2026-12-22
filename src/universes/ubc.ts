@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import './ubc.css';
+import { autoHide } from './common';
 
 // Earth-UBC: who I am, told as a changelog, drawn in a 2099 palette.
 // A canvas of red-orange web sits behind the page: two blurred layers drawn once,
@@ -102,6 +103,7 @@ export function mountUbc(root: HTMLElement, onBack: () => void) {
   const back = page.querySelector('.back') as HTMLButtonElement;
   back.addEventListener('click', onBack);
   back.focus({ preventScroll: true });
+  autoHide(page, back);
 
   const canvas = page.querySelector('canvas') as HTMLCanvasElement;
   const ctx = canvas.getContext('2d')!;

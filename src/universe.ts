@@ -12,13 +12,14 @@ const LOADERS: Record<string, () => Promise<Mount>> = {
   projects: () => import('./universes/miles').then((m) => m.mountMiles),
 };
 
+// Returns the close function and a promise that settles once the page is on screen.
 export function showUniverse(root: HTMLElement, door: Door, onBack: () => void) {
   const load = LOADERS[door.id];
-  if (!load) return showStub(root, door, onBack);
+  if (!load) return { close: showStub(root, door, onBack), ready: Promise.resolve() };
   let cleanup: (() => void) | null = null;
   let closed = false;
-  load().then((mount) => { if (!closed) cleanup = mount(root, onBack); });
-  return () => { closed = true; cleanup?.(); };
+  const ready = load().then((mount) => { if (!closed) cleanup = mount(root, onBack); }).catch(() => {});
+  return { close: () => { closed = true; cleanup?.(); }, ready };
 }
 
 function showStub(root: HTMLElement, door: Door, onBack: () => void) {

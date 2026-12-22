@@ -4,7 +4,19 @@ export const TICK = 1000 / 12; // the whole site moves "on twos": 12 frames a se
 
 export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function backButton(page: HTMLElement, cls: string, onBack: () => void) {
+// On phones a fixed button sits over the text, so it slides away while you scroll down
+// and comes back the moment you scroll up. The listener goes away with the page.
+export function autoHide(scroller: HTMLElement, el: HTMLElement) {
+  let last = 0;
+  scroller.addEventListener('scroll', () => {
+    const y = scroller.scrollTop;
+    if (Math.abs(y - last) < 6) return;
+    el.classList.toggle('is-tucked', y > last && y > 80 && innerWidth < 900);
+    last = y;
+  }, { passive: true });
+}
+
+export function backButton(page: HTMLElement, cls: string, onBack: () => void, scroller: HTMLElement = page) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = cls;
@@ -12,6 +24,7 @@ export function backButton(page: HTMLElement, cls: string, onBack: () => void) {
   b.addEventListener('click', onBack);
   page.appendChild(b);
   b.focus({ preventScroll: true });
+  autoHide(scroller, b);
   return b;
 }
 

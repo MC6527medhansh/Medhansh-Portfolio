@@ -97,8 +97,8 @@ export function mountMiles(root: HTMLElement, onBack: () => void) {
       <p class="mm-cap mm-end">That is all four. Back to the ring for the other universes.</p>
     </div>`;
   root.appendChild(sec);
-  backButton(sec, 'mm-back', onBack);
   const scroller = sec.querySelector<HTMLElement>('.mm-scroll')!;
+  backButton(sec, 'mm-back', onBack, scroller);
 
   let city: ReturnType<typeof paintCity> | null = null;
   // the canvas writes signs and tags in web fonts, so wait for them first

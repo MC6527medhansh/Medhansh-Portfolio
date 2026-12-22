@@ -115,6 +115,13 @@ body { font-family: 'Kalam', system-ui, sans-serif; -webkit-tap-highlight-color:
 }
 .label small { display: block; font: 700 .72em 'Kalam', sans-serif; letter-spacing: 0; }
 @media (max-width: 700px) { .narr { max-width: none; width: max-content; text-align: center; } }
+/* the fall into a universe sits above everything */
+.fall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+
+/* a back button tucked away while reading on a phone */
+.z-back, .n-back, .mm-back, .ubc .back { transition: transform .17s steps(2); }
+.is-tucked { transform: translateY(-160%) !important; transition: transform .17s steps(2); }
+@media (prefers-reduced-motion: reduce) { .is-tucked { transition: none; } }
 @media (max-width: 400px) { .label { font-size: 11px; padding: 1px 6px; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); } }
 
 .skip:focus-visible, .door:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
